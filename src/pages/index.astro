@@ -5,14 +5,18 @@ import BlogLayout from '../layouts/BlogLayout.astro';
 const allPosts = await getCollection('blog');
 const nonDraftPosts = allPosts.filter((post) => !post.data.draft);
 
-// Find the featured post or fallback to the most recent one
-const featuredPost = nonDraftPosts.find((post) => post.data.featured) || 
-  [...nonDraftPosts].sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())[0];
+// Newest first. Featured post = newest post from the current month,
+// otherwise the newest post overall. Evaluated at build time.
+const byNewest = [...nonDraftPosts].sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const now = new Date();
+const featuredPost = byNewest.find((post) => {
+  const d = new Date(post.data.date);
+  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+}) || byNewest[0];
 
 // Fetch the 3 latest articles excluding the featured post
-const latestArticles = nonDraftPosts
+const latestArticles = byNewest
   .filter((post) => post.id !== featuredPost.id)
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 3);
 ---
 
