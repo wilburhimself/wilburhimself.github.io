@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  date: string;
+  excerpt?: string;
+  readingTime: number;
+  tags?: string[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { title, href, date, excerpt, readingTime, tags, headingLevel = 'h2' } = Astro.props;
+const isoDate = new Date(date).toISOString().split('T')[0];
+const Heading = headingLevel;
+---
+
+<article class="article-entry">
+  <Heading class="article-entry-title"><a href={href}>{title}</a></Heading>
+  <p class="article-entry-meta">
+    <time datetime={isoDate}>{date}</time>
+    <span aria-hidden="true">&middot;</span>
+    <span>{readingTime} min read</span>
+    {tags && tags.length > 0 && (
+      <>
+        <span aria-hidden="true">&middot;</span>
+        <span>{tags.join(', ')}</span>
+      </>
+    )}
+  </p>
+  {excerpt && <p class="article-entry-excerpt">{excerpt}</p>}
+</article>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  page: number;
+  totalPages: number;
+}
+
+const { page, totalPages } = Astro.props;
+
+const hrefFor = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+---
+
+{totalPages > 1 && (
+  <nav class="pagination" aria-label="Articles pagination">
+    <div class="pagination-side">
+      {page > 1 && (
+        <a href={hrefFor(page - 1)} class="pagination-link">&larr; Newer</a>
+      )}
+    </div>
+    <p class="pagination-status">Page {page} of {totalPages}</p>
+    <div class="pagination-side pagination-side-end">
+      {page < totalPages && (
+        <a href={hrefFor(page + 1)} class="pagination-link">Older &rarr;</a>
+      )}
+    </div>
+  </nav>
+)}
