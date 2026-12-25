@@ -3,30 +3,6 @@ import BlogLayout from '../layouts/BlogLayout.astro';
 
 const projects = [
   {
-    title: "PrestaCRM",
-    role: "Creator & Architect",
-    problem: "Lenders and microfinance institutions often rely on fragile spreadsheets or generic CRMs that lack loan amortization models, automated collection channels, and double-entry accounting records, leading to balance mismatches and high delinquency rates.",
-    solution: "Architected a specialized credit and debt-collection CRM with an automated French amortization engine, an immutable double-entry ledger, custom risk scoring, and WhatsApp API integration for automated collection alerts.",
-    why: "A ledger-first architecture was chosen over a generic CRM database model to guarantee that every single transaction is audit-trackable and mathematically immutable, rather than trying to patch accounting consistency onto a CRM designed for sales pipelines.",
-    impact: "Powering the management of over RD$10,000,000 in active credit portfolios in the Dominican Republic, reducing average portfolio delinquency (morosidad) by 18% within the first 90 days.",
-    techStack: ["TypeScript", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "WhatsApp API"],
-    blogLink: "",
-    githubLink: "",
-    liveLink: "https://prestacrm.com"
-  },
-  {
-    title: "La Antorcha",
-    role: "Lead Architect",
-    problem: "Independent digital media platforms require rapid, real-time publishing workflows, SEO optimization, and high availability under sudden traffic spikes from trending news without complex infrastructure overhead.",
-    solution: "Built a high-performance, SEO-optimized digital newspaper platform using Next.js, featuring dynamic section routing, server-side rendering (SSR), and automated image optimization.",
-    why: "Opted for Next.js Server-Side Rendering (SSR) over Static Site Generation (SSG) to guarantee that breaking news sections update in real-time for visitors, while serving fully pre-rendered SEO content for search crawlers without database latency.",
-    impact: "Achieved sub-second page loads and optimized Core Web Vitals, ensuring zero downtime and seamless content delivery during breaking news events.",
-    techStack: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Sentry"],
-    blogLink: "",
-    githubLink: "",
-    liveLink: "https://antorchadigital.es"
-  },
-  {
     title: "AISpec",
     role: "Creator & Maintainer",
     problem: "LLM outputs vary probabilistically across test runs, causing traditional exact-match assertions to break or requiring teams to offload evaluations to slow third-party dashboards disconnected from local RSpec suites.",

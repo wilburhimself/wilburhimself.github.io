@@ -14,7 +14,7 @@ I wasn't really testing whether Kamal could deploy a Rails app. I was testing wh
 
 ## The setup
 
-- Droplet: 1.9GB RAM, 1 vCPU, already running `antorchadigital.es` and `prestacrm.com` (both Next.js, both fronted by nginx on 80/443).
+- Droplet: 1.9GB RAM, 1 vCPU, already running two Next.js apps, both fronted by nginx on 80/443.
 - New app: a Rails 8 app (Puma, Postgres, Redis, Solid Queue) with a `Dockerfile` and `config/deploy.yml` already scaffolded for [Kamal](https://kamal-deploy.org/).
 - Goal: get it live somewhere testers could hit it, without resizing the droplet or disturbing the other two apps.
 
