@@ -23,28 +23,25 @@ const tilsWithContent = await Promise.all(
       <p class="text-secondary text-sm mt-1">Quick thoughts, learnings, and discoveries.</p>
     </header>
 
-    <div class="space-y-6">
+    <div class="article-list">
       {
         tilsWithContent.map(({ til, Content }) => (
-          <article class="post-entry">
-            <header class="entry-header">
-              <h2 class="text-lg font-bold">
-                <a href={`/til/${til.slug}/`} class="hover:underline">
-                  {til.data.title}
-                </a>
-              </h2>
-            </header>
-            <div class="post-content entry-content mt-2 text-sm max-w-none">
+          <article class="article-entry">
+            <h2 class="article-entry-title" style="font-size: 1.1rem;">
+              <a href={`/til/${til.slug}/`}>{til.data.title}</a>
+            </h2>
+            <p class="article-entry-meta">
+              <time datetime={new Date(til.data.date).toISOString().split('T')[0]}>{til.data.date}</time>
+              {til.data.tags && til.data.tags.length > 0 && (
+                <>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{til.data.tags.join(', ')}</span>
+                </>
+              )}
+            </p>
+            <div class="post-content til-entry-body">
               <Content />
             </div>
-            <footer class="entry-footer mt-4">
-              <span class="font-mono text-xs">{til.data.date}</span>
-              {til.data.tags && (
-                <span class="text-xs text-secondary ml-2">
-                  {til.data.tags.map(tag => `#${tag}`).join(' ')}
-                </span>
-              )}
-            </footer>
           </article>
         ))
       }

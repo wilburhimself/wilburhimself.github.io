@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogLayout from '../../../layouts/BlogLayout.astro';
+import ArticlePreview from '../../../components/ArticlePreview.astro';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
@@ -26,33 +27,25 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
     <header class="page-header mb-8">
       <h1 class="font-bold text-3xl">Posts tagged with <span style="color: #4a90d9;">#{tag}</span></h1>
     </header>
-    
-    <div class="articles">
+
+    <div class="article-list">
       {sortedPosts.map((post) => {
         const wordCount = post.body ? post.body.split(/\s+/).length : 0;
         const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
         return (
-          <article class="post-entry">
-            <header class="entry-header">
-              <h2>{post.data.title}</h2>
-            </header>
-            <div class="entry-content">
-              <p>{post.data.excerpt || 'Read more...'}</p>
-            </div>
-            <footer class="entry-footer">
-              <span>{post.data.date}</span>&nbsp;&middot;&nbsp;
-              <span>{readingTime} min read</span>
-              {post.data.tags && post.data.tags.length > 0 && (
-                <span>&nbsp;&middot;&nbsp;Tags: {post.data.tags.map(t => `#${t}`).join(' ')}</span>
-              )}
-            </footer>
-            <a class="entry-link" aria-label={`post link to ${post.data.title}`} href={`/blog/${post.slug}/`}></a>
-          </article>
+          <ArticlePreview
+            title={post.data.title}
+            href={`/blog/${post.slug}/`}
+            date={post.data.date}
+            excerpt={post.data.excerpt}
+            readingTime={readingTime}
+            tags={post.data.tags}
+          />
         );
       })}
     </div>
-    
+
     <footer class="mt-12 pt-6 border-t border-border">
       <a href="/blog/" class="text-sm text-secondary hover:text-primary transition-colors">
         &larr; Back to Articles

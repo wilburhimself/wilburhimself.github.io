@@ -19,14 +19,12 @@ const { Content } = await til.render();
     <article class="post-single">
       <header class="post-header mb-6">
         <h1 class="post-title text-3xl font-bold">{til.data.title}</h1>
-        <div class="post-meta flex items-center gap-3 text-secondary text-sm mt-2">
-          <time class="font-mono">{til.data.date}</time>
+        <p class="post-meta">
+          <time datetime={til.data.date} class="font-mono">{til.data.date}</time>
           {til.data.tags && til.data.tags.length > 0 && (
-            <span class="tags">
-              {til.data.tags.map(tag => `#${tag}`).join(' ')}
-            </span>
+            <span>{til.data.tags.map(tag => `#${tag}`).join(' ')}</span>
           )}
-        </div>
+        </p>
       </header>
       
       <div class="post-content max-w-none">

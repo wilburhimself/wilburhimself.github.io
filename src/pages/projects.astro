@@ -96,16 +96,14 @@ const projects = [
       <p class="text-secondary text-sm mt-1">Here are some of the projects I've built, showcasing a range of technical solutions and engineering impacts.</p>
     </header>
 
-    <div class="space-y-6">
+    <div class="article-list">
       {projects.map(project => (
-        <article class="post-entry" role="article" aria-labelledby={`project-title-${project.title.replace(/\s+/g, '-').toLowerCase()}`}>
-          <header class="entry-header">
-            <h2 id={`project-title-${project.title.replace(/\s+/g, '-').toLowerCase()}`} class="text-xl font-bold flex items-center justify-between">
-              {project.title}
-              <span class="text-xs font-normal text-secondary bg-border px-2 py-0.5 rounded">{project.role}</span>
-            </h2>
-          </header>
-          
+        <article class="article-entry" aria-labelledby={`project-title-${project.title.replace(/\s+/g, '-').toLowerCase()}`}>
+          <h2 id={`project-title-${project.title.replace(/\s+/g, '-').toLowerCase()}`} class="article-entry-title" style="display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;">
+            <span>{project.title}</span>
+            <span class="article-entry-meta" style="font-weight: 400; margin: 0;">{project.role}</span>
+          </h2>
+
           <div class="project-story">
             <div class="project-story-item">
               <span class="project-story-label">The Problem</span>
@@ -125,31 +123,27 @@ const projects = [
               <span class="project-story-label">The Impact</span>
               <p class="project-story-text">{project.impact}</p>
             </div>
-            
-            <div class="project-tech-badges">
-              {project.techStack.map(tech => (
-                <span class="project-tech-badge">{tech}</span>
-              ))}
-            </div>
+
+            <p class="project-tech">{project.techStack.join(', ')}</p>
           </div>
 
-          <footer class="entry-footer mt-4 flex gap-4 relative z-20">
+          <p class="link-row" style="margin-top: 1rem;">
             {project.blogLink && (
-              <a href={project.blogLink} class="text-sm font-semibold hover:underline" style="color: #4a90d9;" aria-label={`Blog post about ${project.title}`}>
+              <a href={project.blogLink} aria-label={`Blog post about ${project.title}`}>
                 Blog Post
               </a>
             )}
             {project.githubLink && (
-              <a href={project.githubLink} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold hover:underline" style="color: #4a90d9;" aria-label={`GitHub repository for ${project.title}`}>
+              <a href={project.githubLink} target="_blank" rel="noopener noreferrer" aria-label={`GitHub repository for ${project.title}`}>
                 GitHub Repo &rarr;
               </a>
             )}
             {project.liveLink && (
-              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold hover:underline" style="color: #4a90d9;" aria-label={`Live site for ${project.title}`}>
+              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" aria-label={`Live site for ${project.title}`}>
                 Live Site &rarr;
               </a>
             )}
-          </footer>
+          </p>
         </article>
       ))}
     </div>
