@@ -8,7 +8,7 @@
   --main-width: 1024px;
   --header-height: 60px;
   --footer-height: 60px;
-  --radius: 8px;
+  --radius: 0;
 
   --theme: rgb(255, 255, 255);
   --entry: rgb(255, 255, 255);
@@ -214,7 +214,7 @@
 
 /* Layout containers */
 .main {
-  max-width: var(--main-width);
+  max-width: calc(var(--main-width) + var(--gap) * 2);
   margin: 0 auto;
   padding: 0 var(--gap);
   min-height: calc(100vh - var(--header-height) - var(--footer-height) - (var(--gap) * 2));
@@ -276,31 +276,28 @@
   .header-nav {
     flex-wrap: wrap;
     row-gap: 0.6rem;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .menu {
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     row-gap: 0.5rem;
   }
 }
 
 /* Profile Mode CSS */
 .profile {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - var(--header-height) - var(--footer-height) - (var(--gap) * 2));
-  text-align: center;
+  display: block;
+  padding: calc(var(--gap) * 2) 0;
+  text-align: left;
 }
 
 .profile .profile_inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.25rem;
-  max-width: var(--main-width);
   width: 100%;
 }
 
@@ -320,20 +317,15 @@
 .profile img.profile-photo {
   width: 150px;
   height: 150px;
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
   margin-bottom: 0.5rem;
   border: 2px solid var(--tertiary);
-  transition: transform 0.2s ease-in-out;
-}
-
-.profile img.profile-photo:hover {
-  transform: scale(1.05);
 }
 
 .buttons {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
   flex-wrap: wrap;
   margin-top: 0.5rem;
@@ -370,7 +362,7 @@
 
 .social-icons {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-top: 0.5rem;
@@ -519,12 +511,10 @@
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0;
-  max-width: 65ch;
 }
 
 .til-entry-body {
   font-size: 0.95rem;
-  max-width: 65ch;
 }
 
 .til-entry-body p:last-child {
@@ -533,11 +523,11 @@
 
 /* Footer style */
 .footer {
-  max-width: var(--main-width);
+  max-width: calc(var(--main-width) + var(--gap) * 2);
   margin: 0 auto;
-  padding: var(--gap) var(--gap);
+  padding: var(--gap);
   border-top: 1px solid var(--border);
-  text-align: center;
+  text-align: left;
   color: var(--secondary);
   font-size: 13px;
 }
@@ -717,7 +707,6 @@ pre[class*="language-"]>code[class*="language-"] {
   color: var(--content);
   line-height: 1.5;
   margin: 0;
-  max-width: 65ch;
 }
 
 .project-tech {
@@ -738,7 +727,7 @@ pre[class*="language-"]>code[class*="language-"] {
   font-weight: 600;
   margin-top: 0;
   margin-bottom: 1.25rem;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--secondary);
@@ -761,7 +750,6 @@ pre[class*="language-"]>code[class*="language-"] {
   color: var(--content);
   line-height: 1.55;
   text-align: left;
-  max-width: 65ch;
 }
 
 .impact-item a {
@@ -809,7 +797,7 @@ pre[class*="language-"]>code[class*="language-"] {
   font-weight: 600;
   margin-top: 0;
   margin-bottom: 1.25rem;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--secondary);
@@ -834,7 +822,6 @@ pre[class*="language-"]>code[class*="language-"] {
   color: var(--secondary);
   margin: 0 0 0.75rem 0;
   line-height: 1.5;
-  max-width: 65ch;
 }
 
 .featured-article-link {
@@ -911,7 +898,7 @@ pre[class*="language-"]>code[class*="language-"] {
   font-weight: 600;
   margin-top: 0;
   margin-bottom: 1.25rem;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--secondary);
@@ -946,7 +933,6 @@ pre[class*="language-"]>code[class*="language-"] {
   color: var(--content);
   margin: 0 0 0.75rem 0;
   line-height: 1.5;
-  max-width: 65ch;
 }
 
 .featured-project-tech {
@@ -1044,15 +1030,14 @@ pre[class*="language-"]>code[class*="language-"] {
   color: var(--content);
   line-height: 1.6;
   margin: 0;
-  max-width: 65ch;
 }
 
 /* Hero Specialties */
 .hero-specialties {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin: 0.5rem auto 1rem auto;
+  justify-content: flex-start;
+  margin: 0.5rem 0 1rem 0;
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1123,7 +1108,7 @@ pre[class*="language-"]>code[class*="language-"] {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
-  text-align: center;
+  text-align: left;
 }
 
 .back-to-articles-link {
